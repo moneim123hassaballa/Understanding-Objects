@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Objects in JavaScript</title>
+</head>
+<body>
+    <h1>JavaScript Objects Examples</h1>
+    <p>Open the browser console (F12) to see the outputs of the code examples.</p>
+    <script>
+        // Level 1: Understanding Objects (The Basics)
+
+        // Q1. What is an object in JavaScript?
+        // An object in JavaScript is a data structure that stores collections of key-value pairs, allowing you to group related data and functions.
+        console.log("Q1: Simple object example");
+        let simpleObj = { name: "Alice" };
+        console.log(simpleObj);
+
+        // Q2. How do you create an object in JavaScript?
+        // Using object literal {}
+        console.log("Q2: Object literal");
+        let objLiteral = { key: "value" };
+        console.log(objLiteral);
+
+        // Using new Object()
+        console.log("Q2: new Object()");
+        let objConstructor = new Object();
+        objConstructor.key = "value";
+        console.log(objConstructor);
+
+        // Q3. What are object properties?
+        console.log("Q3: Object with properties");
+        let person = {
+            name: "John",
+            age: 30,
+            country: "USA"
+        };
+        console.log(person);
+
+        // Q4. How can you access object properties?
+        console.log("Q4: Dot notation");
+        console.log(person.name); // John
+
+        console.log("Q4: Bracket notation");
+        console.log(person["age"]); // 30
+
+        // Q5. How can you change or update a property value in an object?
+        console.log("Q5: Updating property");
+        person.age = 31;
+        console.log(person.age); // 31
+
+        // Q6. How can you add a new property to an existing object?
+        console.log("Q6: Adding new property");
+        person.city = "New York";
+        console.log(person);
+
+        // Q7. How can you delete a property from an object?
+        console.log("Q7: Deleting property");
+        delete person.country;
+        console.log(person);
+
+        // Level 2: Working with Object Methods
+
+        // Q8. What is a method in a JavaScript object?
+        // A method is a function that is a property of an object.
+        console.log("Q8: Object with method");
+        let calculator = {
+            add: function(a, b) {
+                return a + b;
+            }
+        };
+        console.log(calculator.add(2, 3)); // 5
+
+        // Q9. How can you use this inside an object method?
+        console.log("Q9: Using this in method");
+        let car = {
+            brand: "Toyota",
+            model: "Corolla",
+            getInfo: function() {
+                return this.brand + " " + this.model;
+            }
+        };
+        console.log(car.getInfo()); // Toyota Corolla
+
+        // Q10. How can you loop through all properties of an object?
+        console.log("Q10: for...in loop");
+        for (let key in person) {
+            console.log(key + ": " + person[key]);
+        }
+
+        // Q11. How can you check if a property exists in an object?
+        console.log("Q11: Using in keyword");
+        console.log("name" in person); // true
+        console.log("country" in person); // false
+
+        console.log("Q11: Using hasOwnProperty");
+        console.log(person.hasOwnProperty("age")); // true
+        console.log(person.hasOwnProperty("country")); // false
+
+        // Q12. How can you get all keys and values from an object?
+        console.log("Q12: Object.keys()");
+        console.log(Object.keys(person)); // ["name", "age", "city"]
+
+        console.log("Q12: Object.values()");
+        console.log(Object.values(person)); // ["John", 31, "New York"]
+
+        // Q13. How can you get both keys and values together from an object?
+        console.log("Q13: Object.entries()");
+        let entries = Object.entries(person);
+        console.log(entries); // [["name", "John"], ["age", 31], ["city", "New York"]]
+        for (let [key, value] of entries) {
+            console.log(key + ": " + value);
+        }
+
+        // Level 3: Object Operations and Manipulation
+
+        // Q14. How can you copy an object without changing the original one?
+        console.log("Q14: Using Object.assign()");
+        let original = { a: 1, b: 2 };
+        let copy1 = Object.assign({}, original);
+        copy1.a = 10;
+        console.log("Original:", original); // {a: 1, b: 2}
+        console.log("Copy:", copy1); // {a: 10, b: 2}
+
+        console.log("Q14: Using spread operator");
+        let copy2 = { ...original };
+        copy2.b = 20;
+        console.log("Original:", original); // {a: 1, b: 2}
+        console.log("Copy:", copy2); // {a: 1, b: 20}
+
+        // Q15. How can you merge two or more objects together?
+        console.log("Q15: Using Object.assign()");
+        let obj1 = { a: 1 };
+        let obj2 = { b: 2 };
+        let merged1 = Object.assign({}, obj1, obj2);
+        console.log(merged1); // {a: 1, b: 2}
+
+        console.log("Q15: Using spread operator");
+        let merged2 = { ...obj1, ...obj2 };
+        console.log(merged2); // {a: 1, b: 2}
+
+        // Q16. How can you freeze an object to prevent changes?
+        console.log("Q16: Object.freeze()");
+        let frozenObj = { x: 1, y: 2 };
+        Object.freeze(frozenObj);
+        try {
+            frozenObj.x = 10; // This will not change
+        } catch (e) {
+            console.log("Error:", e.message);
+        }
+        console.log(frozenObj); // {x: 1, y: 2}
+
+        // Q17. How can you seal an object?
+        // Object.seal() prevents adding or deleting properties, but allows modifying existing ones.
+        // Object.freeze() prevents all changes including modifications.
+        console.log("Q17: Object.seal()");
+        let sealedObj = { x: 1, y: 2 };
+        Object.seal(sealedObj);
+        sealedObj.x = 10; // Allowed
+        try {
+            sealedObj.z = 3; // Not allowed
+        } catch (e) {
+            console.log("Error:", e.message);
+        }
+        console.log(sealedObj); // {x: 10, y: 2}
+
+        // Q18. How can you find the number of properties in an object?
+        console.log("Q18: Object.keys().length");
+        console.log(Object.keys(person).length); // 3
+
+        // Q19. How can you convert an object into an array?
+        // Object.entries() converts to array of [key, value] pairs
+        console.log("Q19: Object.entries()");
+        let arr = Object.entries(person);
+        console.log(arr); // [["name", "John"], ["age", 31], ["city", "New York"]]
+
+        // Q20. How can you convert an array of pairs back into an object?
+        console.log("Q20: Object.fromEntries()");
+        let newObj = Object.fromEntries(arr);
+        console.log(newObj); // {name: "John", age: 31, city: "New York"}
+    </script>
+</body>
+</html>
